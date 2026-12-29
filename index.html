@@ -55,7 +55,7 @@ const V=v=>`<span class="v ${VC[v0(v)]||'n'}">${VT[v0(v)]||''}</span>`;
 const WD='일월화수목금토',D=s=>{const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6));return`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
 const SRC={'💥 폭증소화':'거래량이 하루에 20배 넘게 터진 뒤, 파는 물량이 소화되는 중인 종목','🟢 후행':'120일선과 25일 고점을 거래량과 함께 넘은 종목','🌾 세력밭':'오래 갇혀 있던 가격대를 막 벗어난 종목','🦐 오도리':'내리막을 뚫은 큰 양봉이 나오고 5일선 위를 지키는 종목'};
 const RR=r=>r==null?'-':r>=10?'10배 넘음':r.toFixed(1)+'배';
-const VER='2026-12-29 10:13 46afff';
+const VER='2026-12-29 10:41 677de2';
 let L=null,A=null,cur=null,flt='all',srt='v';
 async function J(u){const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()}
 function spark(s,c){const p=s.match(/../g)||[];return`<svg viewBox="0 0 110 30" aria-hidden="true"><polyline fill="none" stroke="var(--${c>=0?'up':'dn'})" stroke-width="1.5" points="${p.map((v,i)=>(i*108/(p.length-1||1)+1).toFixed(1)+','+(28-v*26/99).toFixed(1)).join(' ')}"/></svg>`}
@@ -119,8 +119,8 @@ ${s.where.length?`<h2>지금 자리</h2><div class="card"><table>${s.where.map(w
 ${s.miss.length?`<p class="s">못 본 것: ${E(s.miss.join(' / '))}</p>`:''}<p class="s">성적의 두 숫자는 최근 기간/옛날 기간입니다. 영상 기법을 정리한 참고 자료이며 단테 본인의 의견이나 매수 권유가 아닙니다.</p>`;
 $('#bk').onclick=e=>{if(nav>1){e.preventDefault();history.back()}};cur=chart(s)}
 function rep(s){const c=s.cl;if(!c)return`<p>${E(s.say)}</p>`;const R=(i,n,t,a)=>`<div class="lt"><i>${i}</i><b>${n}</b><span><b>${E(t)}</b>${a?` <span class="note">${E(a)}</span>`:''}</span></div>`;
-return`${c.end?`<div class="end ${c.lv}">${E(c.end)}</div>`:''}<div class="card" style="padding:6px 14px">${R(c.i,'클로드',c.s||'아직 안 봄',c.at)}${R(c.d||v0(s.v),'단테',VT[v0(s.v)]||'')}</div>
-<div class="card">${c.why?`<p><b>클로드가 본 까닭</b><br>${E(c.why)}</p>`:''}${c.but?`<p><b>반대로 볼 점</b><br>${E(c.but)}</p>`:''}<p><b>단테 관점</b><br>${E(s.say)}</p></div>`}
+return`${(c.ends||(c.end?[['',c.lv,c.end]]:[])).map(e=>`<div class="end ${e[1]}">${E((e[0]?e[0]+' — ':'')+e[2])}</div>`).join('')}<div class="card" style="padding:6px 14px">${c.sw&&c.i=='⚪'&&c.sw.i!='⚪'?'':R(c.i,'클로드',c.s||'아직 안 봄',c.at)}${c.sw&&c.sw.i!='⚪'?R(c.sw.i,'스윙',c.sw.s,c.sw.at):''}${R(c.d||v0(s.v),'단테',VT[v0(s.v)]||'')}</div>
+<div class="card">${c.why?`<p><b>클로드가 본 까닭</b><br>${E(c.why)}</p>`:''}${c.but?`<p><b>반대로 볼 점</b><br>${E(c.but)}</p>`:''}${c.sw&&c.sw.why?`<p><b>클로드 스윙 — 까닭</b><br>${E(c.sw.why)}</p>`:''}${c.sw&&c.sw.but?`<p><b>스윙 — 반대로 볼 점</b><br>${E(c.sw.but)}</p>`:''}<p><b>단테 관점</b><br>${E(s.say)}</p></div>`}
 function lad(p){const q=[[p.t2,'2차 목표','up'],[p.t1,'1차 목표','up'],[p.price,'지금','warn'],[p.stop,'손절','dn']].filter(x=>x[0]);if(q.length<3)return'';const h=q[0][0],l=q[q.length-1][0];let y=q.map(x=>8+(h-x[0])/((h-l)||1)*134);
 for(let i=1;i<y.length;i++)y[i]=Math.max(y[i],y[i-1]+20);const o=Math.max(0,y[y.length-1]-142);if(o)for(let i=y.length-1,b=142;i>=0;i--,b-=20)y[i]=Math.min(y[i],b);
 return`<div class="lad" aria-hidden="true">${q.map((x,i)=>`<div style="top:${y[i].toFixed(0)}px;border-color:var(--${x[2]})"><span class="${x[2]}">${x[1]}</span><span class="num">${F(x[0])} · ${x[0]==p.price?'기준':pc(x[0],p.price)}</span></div>`).join('')}</div>`}
